@@ -304,11 +304,11 @@ rm TicTacToeGame.db
 - Ensure stable network connection
 - Verify proper message format
 
-## Assessment Compliance Checklist
+## Feature Implementation Checklist
 
 ✅ **Database Implementation**
 - SQLite database with Users table
-- Correct schema (ID, Username, Password, Wins, Losses, Draws)
+- Complete schema (ID, Username, Password, Wins, Losses, Draws)
 - Register, Login, and Score Update functionality
 
 ✅ **State Management**
