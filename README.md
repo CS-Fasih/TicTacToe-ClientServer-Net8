@@ -347,13 +347,9 @@ For production use, consider:
 - Rate limiting
 - Input sanitization
 
-## License
-
-This project is created for educational purposes as part of a university assessment.
-
 ## Author
 
-Created by: Your Name
-Date: November 29, 2025
-Framework: .NET 8.0
-Platform: Ubuntu Linux
+**Created by:** Muhammad Fasih  
+**Date:** November 29, 2025  
+**Framework:** .NET 8.0  
+**Platform:** Cross-Platform (Windows, macOS, Linux)
