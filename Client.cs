@@ -142,7 +142,7 @@ namespace TicTacToeGame
                         break;
 
                     case "BOARD_DISPLAY":
-                        Console.WriteLine(content);
+                        Console.WriteLine(DecodeSingleLinePayload(content));
                         break;
 
                     case "BOARD":
@@ -180,6 +180,14 @@ namespace TicTacToeGame
                 Console.WriteLine($"\n[CLIENT ERROR] Error processing message: {ex.Message}");
                 Console.WriteLine($"Message was: {message}");
             }
+        }
+
+        /// <summary>
+        /// Restores escaped multiline payloads sent over the line-oriented protocol.
+        /// </summary>
+        private static string DecodeSingleLinePayload(string payload)
+        {
+            return payload.Replace("\\n", Environment.NewLine);
         }
 
         /// <summary>
