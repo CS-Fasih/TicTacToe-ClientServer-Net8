@@ -414,13 +414,21 @@ namespace TicTacToeGame
         private void SendBoardUpdate()
         {
             string boardData = _gameLogic.GetBoardData();
-            string boardDisplay = _gameLogic.GetBoardString();
+            string boardDisplay = EncodeSingleLinePayload(_gameLogic.GetBoardString());
 
             _player1?.SendMessage($"BOARD|{boardData}");
             _player1?.SendMessage($"BOARD_DISPLAY|{boardDisplay}");
             
             _player2?.SendMessage($"BOARD|{boardData}");
             _player2?.SendMessage($"BOARD_DISPLAY|{boardDisplay}");
+        }
+
+        /// <summary>
+        /// Escapes multiline message payloads so each protocol message stays on one network line.
+        /// </summary>
+        private static string EncodeSingleLinePayload(string payload)
+        {
+            return payload.Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", "\\n");
         }
 
         /// <summary>
